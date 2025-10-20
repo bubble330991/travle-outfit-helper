@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Outfit Helper</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <h1>Travel Outfit Helper</h1>
+        <button id="theme-toggle" class="btn icon" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+      <p class="subtitle">Plan your clothes by destination and date</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login-section" class="card">
+      <h2>Login</h2>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+        <button type="submit" class="btn primary">Login</button>
+        <p class="hint">Default: username <code>student</code>, password <code>gis123</code></p>
+        <p id="login-error" class="error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="app-section" class="card hidden">
+      <h2>Trip Planner</h2>
+      <form id="planner-form">
+        <div class="grid">
+          <div class="field">
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" placeholder="e.g. Berlin, Germany" required />
+          </div>
+          <div class="field">
+            <label for="date">Travel date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+        </div>
+        <button type="submit" class="btn primary">Get Suggestions</button>
+      </form>
+
+      <div id="results" class="results hidden">
+        <div class="result-meta">
+          <p id="resolved-location"></p>
+          <p id="coordinates"></p>
+        </div>
+        <div class="result-weather">
+          <h3>Weather</h3>
+          <p id="temperature"></p>
+          <p id="precipitation"></p>
+          <p id="notes" class="muted"></p>
+        </div>
+        <div class="result-suggestions">
+          <h3>What to wear</h3>
+          <ul id="suggestions-list"></ul>
+        </div>
+        <div class="result-attractions">
+          <div class="header-top">
+            <h3>Attractions</h3>
+            <button id="export-attractions-btn" class="btn" type="button">Export to TXT</button>
+          </div>
+          <div class="table-wrapper" style="margin-top:8px;">
+            <h4 class="muted" style="margin:8px 0 6px;">In destination</h4>
+            <table id="dest-attractions-table" class="forecast-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Distance to center (km)</th>
+                  <th>Link</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="dest-attractions-note" class="muted"></p>
+          </div>
+          <div class="table-wrapper" style="margin-top:16px;">
+            <h4 class="muted" style="margin:8px 0 6px;">Along the route</h4>
+            <table id="route-attractions-table" class="forecast-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Distance to route (km)</th>
+                  <th>Link</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="route-attractions-note" class="muted"></p>
+          </div>
+        </div>
+        <div class="result-forecast">
+          <h3>Next 14 days</h3>
+          <div class="table-wrapper">
+            <table id="forecast-table" class="forecast-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Min °C</th>
+                  <th>Max °C</th>
+                  <th>Precip (mm)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="forecast-note" class="muted"></p>
+        </div>
+        <div class="result-photos">
+          <div class="header-top">
+            <h3>Trip Photos</h3>
+            <div class="actions">
+              <input id="photo-input" type="file" accept="image/*" multiple class="visually-hidden" />
+              <button id="photo-upload-btn" class="btn" type="button">Upload photos</button>
+              <button id="photo-clear-btn" class="btn" type="button">Clear all</button>
+            </div>
+          </div>
+          <div id="photo-dropzone" class="dropzone" aria-label="Drop photos here">
+            <p class="muted">Drag & drop images here, or use the Upload button</p>
+          </div>
+          <div id="photo-grid" class="photo-grid"></div>
+          <p id="photo-note" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Built for GIS coursework</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html> 
